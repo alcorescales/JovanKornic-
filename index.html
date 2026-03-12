@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>FREE Masterclass — Become 'The Editor.' | Jovan Kornic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --accent: #818cf8;
+    --accent-bright: #a5b4fc;
+    --accent-dark: #4f46e5;
+    --accent-glow: rgba(129,140,248,0.35);
+    --bg: #080810;
+    --bg2: #0d0d1a;
+    --bg3: #12121f;
+    --bg4: #17172a;
+    --text: #f0f0ff;
+    --text-muted: #9090b8;
+    --border: rgba(129,140,248,0.18);
+    --card: rgba(255,255,255,0.03);
+    --font-display: 'Bebas Neue', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* Subtle grid background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(129,140,248,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(129,140,248,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ─── SCROLL ANIMATIONS ─── */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.65s ease, transform 0.65s ease;
+  }
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ─── STICKY TOP BAR ─── */
+  #top-bar {
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    background: rgba(8,8,16,0.92);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .live-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(129,140,248,0.1);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 5px 14px;
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--accent-bright);
+    text-transform: uppercase;
+  }
+
+  .pulse-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #f87171;
+    box-shadow: 0 0 0 0 rgba(248,113,113,0.6);
+    animation: pulse-ring 1.6s infinite;
+  }
+
+  @keyframes pulse-ring {
+    0%   { box-shadow: 0 0 0 0 rgba(248,113,113,0.6); }
+    70%  { box-shadow: 0 0 0 8px rgba(248,113,113,0); }
+    100% { box-shadow: 0 0 0 0 rgba(248,113,113,0); }
+  }
+
+  .top-bar-date {
+    font-size: 13px;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  .top-bar-urgency {
+    font-size: 12px;
+    font-weight: 700;
+    color: #fbbf24;
+    letter-spacing: 0.04em;
+  }
+
+  /* ─── HERO ─── */
+  #hero {
+    position: relative;
+    z-index: 1;
+    padding: 80px 20px 60px;
+    max-width: 860px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  /* Glow blob behind hero */
+  #hero::before {
+    content: '';
+    position: absolute;
+    top: -100px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 700px;
+    height: 500px;
+    background: radial-gradient(ellipse, rgba(79,70,229,0.25) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  .eyebrow {
+    display: inline-block;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    padding: 6px 18px;
+    border-radius: 100px;
+    margin-bottom: 28px;
+  }
+
+  .hero-headline {
+    font-family: var(--font-display);
+    font-size: clamp(52px, 9vw, 100px);
+    line-height: 0.92;
+    letter-spacing: 0.02em;
+    margin-bottom: 24px;
+    text-transform: uppercase;
+  }
+
+  .hero-headline .hl {
+    color: var(--accent);
+    position: relative;
+  }
+
+  .hero-subhead {
+    font-size: clamp(16px, 2.2vw, 20px);
+    color: var(--text-muted);
+    max-width: 600px;
+    margin: 0 auto 40px;
+    font-weight: 400;
+    line-height: 1.55;
+  }
+
+  /* VSL */
+  .vsl-wrap {
+    max-width: 760px;
+    margin: 0 auto 28px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 0 60px rgba(79,70,229,0.25), 0 20px 60px rgba(0,0,0,0.5);
+  }
+
+  /* ─── BUTTONS ─── */
+  .btn {
+    display: inline-block;
+    background: var(--accent-dark);
+    color: #fff;
+    font-family: var(--font-display);
+    font-size: 22px;
+    letter-spacing: 0.08em;
+    padding: 16px 44px;
+    border-radius: 8px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+    box-shadow: 0 0 28px var(--accent-glow), 0 4px 24px rgba(0,0,0,0.4);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.12), transparent 60%);
+    pointer-events: none;
+  }
+
+  .btn:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 0 48px var(--accent-glow), 0 8px 32px rgba(0,0,0,0.5);
+    background: var(--accent);
+  }
+
+  .btn-large {
+    font-size: 26px;
+    padding: 20px 56px;
+  }
+
+  /* Event date row */
+  .event-meta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    flex-wrap: wrap;
+    margin: 36px 0 24px;
+    font-size: 14px;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  .event-meta span {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .event-meta .icon {
+    font-size: 16px;
+  }
+
+  /* Countdown */
+  .countdown-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 0 0 36px;
+    flex-wrap: wrap;
+  }
+
+  .cd-unit {
+    text-align: center;
+    min-width: 72px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 12px 10px 10px;
+  }
+
+  .cd-num {
+    font-family: var(--font-display);
+    font-size: 38px;
+    line-height: 1;
+    color: var(--accent-bright);
+    letter-spacing: 0.04em;
+  }
+
+  .cd-label {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+
+  .cd-sep {
+    font-family: var(--font-display);
+    font-size: 32px;
+    color: var(--accent);
+    opacity: 0.5;
+    margin-top: -8px;
+  }
+
+  .scarcity {
+    font-size: 13px;
+    font-weight: 700;
+    color: #fbbf24;
+    letter-spacing: 0.05em;
+    margin: 16px 0 28px;
+    text-transform: uppercase;
+  }
+
+  /* Social proof bar */
+  .proof-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top: 28px;
+    padding: 18px 28px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    max-width: 560px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .avatar-stack {
+    display: flex;
+  }
+
+  .avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 2px solid var(--bg);
+    background: var(--accent-dark);
+    margin-left: -10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: #fff;
+    overflow: hidden;
+  }
+
+  .avatar:first-child { margin-left: 0; }
+
+  .avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+  .stars { color: #fbbf24; font-size: 15px; letter-spacing: 1px; }
+
+  .proof-copy {
+    font-size: 13px;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  .proof-copy strong { color: var(--text); }
+
+  /* ─── SECTION SHARED ─── */
+  section {
+    position: relative;
+    z-index: 1;
+  }
+
+  .section-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 80px 20px;
+  }
+
+  .section-eyebrow {
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 14px;
+  }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(36px, 6vw, 64px);
+    line-height: 0.95;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .section-sub {
+    font-size: 17px;
+    color: var(--text-muted);
+    max-width: 580px;
+    line-height: 1.6;
+    margin-bottom: 52px;
+  }
+
+  .divider {
+    width: 52px;
+    height: 3px;
+    background: var(--accent);
+    border-radius: 2px;
+    margin: 20px 0 36px;
+  }
+
+  /* ─── AGENDA ─── */
+  #agenda { background: var(--bg2); }
+
+  .agenda-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .agenda-item {
+    display: flex;
+    gap: 22px;
+    align-items: flex-start;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px 28px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+
+  .agenda-item:hover {
+    border-color: var(--accent);
+    box-shadow: 0 0 24px rgba(129,140,248,0.1);
+  }
+
+  .agenda-num {
+    font-family: var(--font-display);
+    font-size: 44px;
+    line-height: 1;
+    color: var(--accent);
+    min-width: 44px;
+    opacity: 0.85;
+  }
+
+  .agenda-content h3 {
+    font-family: var(--font-display);
+    font-size: 22px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    color: var(--text);
+  }
+
+  .agenda-content p {
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  /* ─── HOST ─── */
+  #host { background: var(--bg); }
+
+  .host-layout {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 56px;
+    align-items: start;
+  }
+
+  .host-photo-wrap {
+    position: sticky;
+    top: 100px;
+  }
+
+  .host-initials {
+    width: 220px;
+    height: 220px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, var(--accent-dark), #312e81);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-size: 80px;
+    color: var(--accent-bright);
+    letter-spacing: 0.04em;
+    box-shadow: 0 0 40px rgba(79,70,229,0.3);
+    margin-bottom: 20px;
+  }
+
+  .host-photo {
+    width: 220px;
+    height: 220px;
+    border-radius: 16px;
+    object-fit: cover;
+    border: 1px solid var(--border);
+    box-shadow: 0 0 40px rgba(79,70,229,0.3);
+    margin-bottom: 20px;
+  }
+
+  .host-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .host-stat-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 18px;
+    text-align: center;
+  }
+
+  .host-stat-num {
+    font-family: var(--font-display);
+    font-size: 30px;
+    color: var(--accent);
+    letter-spacing: 0.04em;
+  }
+
+  .host-stat-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  .host-name {
+    font-family: var(--font-display);
+    font-size: clamp(42px, 6vw, 72px);
+    line-height: 0.9;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .host-tagline {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 28px;
+    letter-spacing: 0.04em;
+  }
+
+  .host-bio {
+    font-size: 16px;
+    color: var(--text-muted);
+    line-height: 1.75;
+  }
+
+  .host-bio p { margin-bottom: 16px; }
+  .host-bio strong { color: var(--text); }
+
+  /* ─── TESTIMONIALS ─── */
+  #testimonials { background: var(--bg2); }
+
+  .testi-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+  }
+
+  .testi-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 0 0 24px;
+    overflow: hidden;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+
+  .testi-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-4px);
+  }
+
+  .testi-thumb {
+    position: relative;
+    width: 100%;
+    padding-bottom: 52%;
+    background: linear-gradient(135deg, #1a1a2e, #0f0f1f);
+    cursor: pointer;
+  }
+
+  .testi-thumb::after {
+    content: '▶';
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    color: rgba(255,255,255,0.9);
+    text-shadow: 0 2px 16px rgba(0,0,0,0.6);
+  }
+
+  .testi-thumb-inner {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .play-btn-ui {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(8px);
+    border: 2px solid rgba(255,255,255,0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    color: #fff;
+    transition: transform 0.2s, background 0.2s;
+  }
+
+  .testi-card:hover .play-btn-ui {
+    transform: scale(1.12);
+    background: var(--accent-dark);
+  }
+
+  .testi-body { padding: 20px 22px 0; }
+
+  .testi-stars { color: #fbbf24; font-size: 14px; letter-spacing: 2px; margin-bottom: 10px; }
+
+  .result-badge {
+    display: inline-block;
+    background: rgba(129,140,248,0.12);
+    border: 1px solid var(--border);
+    color: var(--accent-bright);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 4px 12px;
+    border-radius: 100px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+
+  .testi-quote {
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+    font-style: italic;
+  }
+
+  .testi-quote strong { color: var(--accent-bright); font-style: normal; }
+
+  .testi-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .testi-role {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  /* ─── REGISTER ─── */
+  #register { background: var(--bg3); }
+
+  .form-card {
+    max-width: 520px;
+    margin: 0 auto;
+    background: var(--bg4);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 44px 40px 36px;
+    box-shadow: 0 0 60px rgba(79,70,229,0.15);
+  }
+
+  .form-card h3 {
+    font-family: var(--font-display);
+    font-size: 30px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-align: center;
+    margin-bottom: 8px;
+  }
+
+  .form-card .form-sub {
+    text-align: center;
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 30px;
+    line-height: 1.5;
+  }
+
+  .form-group {
+    margin-bottom: 16px;
+  }
+
+  .form-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 7px;
+  }
+
+  .form-group input {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 15px;
+    padding: 13px 16px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .form-group input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(129,140,248,0.15);
+  }
+
+  .form-group input::placeholder { color: rgba(144,144,184,0.5); }
+
+  .btn-submit {
+    width: 100%;
+    text-align: center;
+    font-size: 22px;
+    padding: 18px;
+    margin-top: 8px;
+    border-radius: 8px;
+  }
+
+  .privacy-note {
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 16px;
+    opacity: 0.7;
+    line-height: 1.5;
+  }
+
+  /* ─── FINAL CTA ─── */
+  #final-cta {
+    background: linear-gradient(180deg, var(--bg3) 0%, var(--bg) 100%);
+    text-align: center;
+  }
+
+  #final-cta .section-inner { padding: 80px 20px; }
+
+  .final-headline {
+    font-family: var(--font-display);
+    font-size: clamp(40px, 7vw, 84px);
+    line-height: 0.92;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    margin-bottom: 22px;
+  }
+
+  .final-sub {
+    font-size: 18px;
+    color: var(--text-muted);
+    max-width: 540px;
+    margin: 0 auto 36px;
+    line-height: 1.6;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    padding: 40px 20px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .footer-tagline {
+    font-family: var(--font-display);
+    font-size: 22px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+
+  .footer-copy {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+  }
+
+  .footer-disclaimer {
+    font-size: 11px;
+    color: rgba(144,144,184,0.45);
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 768px) {
+    .host-layout { grid-template-columns: 1fr; }
+    .host-photo-wrap { position: static; display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+    .host-stats { flex-direction: row; }
+    .testi-grid { grid-template-columns: 1fr; }
+    .form-card { padding: 32px 22px 28px; }
+  }
+
+  @media (max-width: 480px) {
+    .btn { font-size: 18px; padding: 14px 28px; }
+    .btn-large { font-size: 20px; padding: 16px 32px; }
+    .event-meta { gap: 14px; font-size: 13px; }
+    .cd-num { font-size: 30px; }
+    .cd-unit { min-width: 58px; }
+    #top-bar { flex-direction: column; text-align: center; gap: 6px; }
+    .host-stats { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── SECTION 1: STICKY TOP BAR ─── -->
+<div id="top-bar">
+  <div class="live-pill">
+    <div class="pulse-dot"></div>
+    LIVE MASTERCLASS
+  </div>
+  <div class="top-bar-date">📅 <span id="event-date-top"></span> · 8:00 PM ET</div>
+  <div class="top-bar-urgency">⚡ Only 47 Spots Remaining — Page Closes When Full</div>
+</div>
+
+<!-- ─── SECTION 2: HERO ─── -->
+<section id="hero-section">
+  <div id="hero">
+    <div class="eyebrow">Free Masterclass for Video Editors</div>
+
+    <h1 class="hero-headline">
+      Learn How To Land<br/>
+      <span class="hl">One High-Paying</span><br/>
+      Client a Month
+    </h1>
+
+    <p class="hero-subhead">
+      For video editors & freelance creatives who are tired of low-ball clients and ready to master their craft, build a personal brand that attracts premium work — and finally become <em>'The Editor.'</em>
+    </p>
+
+    <!-- VSL EMBED -->
+    <div class="vsl-wrap">
+      <div style="position: relative; padding-bottom: 47.708333333333336%; height: 0;">
+        <iframe src="https://www.loom.com/embed/7511335711e24772a663caa222164ebe"
+          frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen
+          style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;">
+        </iframe>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:20px;">
+      <a href="#register" class="btn">CLAIM MY FREE SPOT →</a>
+    </div>
+
+    <div class="event-meta">
+      <span><span class="icon">📅</span> <strong id="event-date-hero"></strong></span>
+      <span><span class="icon">🕗</span> 8:00 PM Eastern Time</span>
+      <span><span class="icon">💻</span> 100% Live &amp; Online</span>
+    </div>
+
+    <div class="countdown-wrap">
+      <div class="cd-unit"><div class="cd-num" id="cd-days">00</div><div class="cd-label">Days</div></div>
+      <div class="cd-sep">:</div>
+      <div class="cd-unit"><div class="cd-num" id="cd-hours">00</div><div class="cd-label">Hours</div></div>
+      <div class="cd-sep">:</div>
+      <div class="cd-unit"><div class="cd-num" id="cd-mins">00</div><div class="cd-label">Mins</div></div>
+      <div class="cd-sep">:</div>
+      <div class="cd-unit"><div class="cd-num" id="cd-secs">00</div><div class="cd-label">Secs</div></div>
+    </div>
+
+    <a href="#register" class="btn btn-large">SECURE MY SEAT — IT'S FREE →</a>
+
+    <p class="scarcity">⚠️ Only 47 seats. No replay. Register now or miss this cohort.</p>
+
+    <div class="proof-bar">
+      <div class="avatar-stack">
+        <div class="avatar">MR</div>
+        <div class="avatar">TK</div>
+        <div class="avatar">AS</div>
+        <div class="avatar">JL</div>
+        <div class="avatar">PW</div>
+      </div>
+      <div>
+        <div class="stars">★★★★★</div>
+        <div class="proof-copy"><strong>100+ editors</strong> already inside. Avg result: <strong>first high-paying client in 30 days.</strong></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SECTION 3: AGENDA ─── -->
+<section id="agenda">
+  <div class="section-inner">
+    <p class="section-eyebrow">What You'll Learn</p>
+    <h2 class="section-title">Inside The<br/><span style="color:var(--accent)">Masterclass</span></h2>
+    <p class="section-sub">Five focused sessions designed to take you from "just editing" to becoming the go-to editor brands trust and pay premium rates to.</p>
+    <div class="divider"></div>
+
+    <div class="agenda-list">
+      <div class="agenda-item fade-up">
+        <div class="agenda-num">01</div>
+        <div class="agenda-content">
+          <h3>The 'Editor.' Framework</h3>
+          <p>Discover the exact difference between a commodity editor and a high-value 'Editor.' — and why most freelancers are stuck in the wrong category. You'll leave with a clear picture of which skills to double-down on to command premium rates immediately.</p>
+        </div>
+      </div>
+      <div class="agenda-item fade-up">
+        <div class="agenda-num">02</div>
+        <div class="agenda-content">
+          <h3>Mastering Your Craft for Premium Positioning</h3>
+          <p>Learn the specific editing skills — pacing, storytelling, color, and audio design — that separate $200 gigs from $2,000 retainers. You'll walk away knowing the exact skill gaps to close first for maximum market leverage.</p>
+        </div>
+      </div>
+      <div class="agenda-item fade-up">
+        <div class="agenda-num">03</div>
+        <div class="agenda-content">
+          <h3>Building a Personal Brand That Attracts Clients</h3>
+          <p>The exact personal brand strategy Jovan used to grow to 12,000+ followers and receive inbound job offers from major creators — without cold DMs. You'll get the content blueprint that turns your feed into a 24/7 client acquisition machine.</p>
+        </div>
+      </div>
+      <div class="agenda-item fade-up">
+        <div class="agenda-num">04</div>
+        <div class="agenda-content">
+          <h3>Converting Viewers into High-Paying Clients</h3>
+          <p>Most editors have followers but no clients — this session fixes that. You'll learn Jovan's conversion framework for turning social media viewers into paying clients without awkward pitches, proposals, or chasing.</p>
+        </div>
+      </div>
+      <div class="agenda-item fade-up">
+        <div class="agenda-num">05</div>
+        <div class="agenda-content">
+          <h3>The 30-Day 'One Client' Action Plan</h3>
+          <p>Leave with a concrete, step-by-step 30-day roadmap to landing your first (or next) high-paying client — including the exact daily actions, content schedule, and outreach triggers that close deals fast.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SECTION 4: HOST ─── -->
+<section id="host">
+  <div class="section-inner">
+    <p class="section-eyebrow">Your Host</p>
+    <div class="host-layout">
+      <div class="host-photo-wrap">
+        <div class="host-initials">JK</div>
+        <div class="host-stats">
+          <div class="host-stat-box fade-up">
+            <div class="host-stat-num">12K+</div>
+            <div class="host-stat-label">Followers Built</div>
+          </div>
+          <div class="host-stat-box fade-up">
+            <div class="host-stat-num">100+</div>
+            <div class="host-stat-label">Editors Coached</div>
+          </div>
+          <div class="host-stat-box fade-up">
+            <div class="host-stat-num">5★</div>
+            <div class="host-stat-label">Rated Program</div>
+          </div>
+        </div>
+      </div>
+      <div class="host-info">
+        <h2 class="host-name">Jovan<br/>Kornic</h2>
+        <p class="host-tagline">Video Editor → Coach · The Creator Behind 'The Editor.'</p>
+        <div class="host-bio">
+          <p>At 17, Jovan Kornic did what most editors dream about: he turned his editing skills into a personal brand that <strong>attracted inbound offers from major creators</strong> — no cold outreach, no begging for work.</p>
+          <p>What started as a passion for video editing became a <strong>12,000+ follower brand</strong> and a consistent lead machine that generated job offers from creators like <strong>@devinjatho, @natt.jongsala, @edouardbrochuu</strong>, and many more.</p>
+          <p>Now Jovan coaches video editors and freelance creatives to master their editing craft, build a standout personal brand, and land <strong>one high-paying client every single month</strong> — without chasing, cold DMing, or racing to the bottom on price.</p>
+          <p>He developed the concept of <em>'The Editor.'</em> — a framework for becoming the kind of editor that premium clients seek out, not settle for. Over <strong>100+ editors</strong> have gone through his program and the results speak for themselves.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SECTION 5: TESTIMONIALS ─── -->
+<section id="testimonials">
+  <div class="section-inner">
+    <p class="section-eyebrow">Success Stories</p>
+    <h2 class="section-title">Editors Who<br/><span style="color:var(--accent)">Made The Leap</span></h2>
+    <p class="section-sub">Real results from video editors who applied the 'Editor.' framework and landed their first high-paying clients.</p>
+    <div class="divider"></div>
+
+    <div class="testi-grid">
+      <!-- Card 1 -->
+      <div class="testi-card fade-up">
+        <div class="testi-thumb">
+          <div class="testi-thumb-inner">
+            <div class="play-btn-ui">▶</div>
+          </div>
+        </div>
+        <div class="testi-body">
+          <div class="testi-stars">★★★★★</div>
+          <div class="result-badge">$350/mo → $1,800/mo in 6 Weeks</div>
+          <p class="testi-quote">"I was stuck doing cheap Fiverr gigs for two years. After Jovan's framework I raised my rates, rebuilt my brand, and <strong>landed a $1,800/month retainer with a fitness creator</strong> — in six weeks."</p>
+          <div class="testi-name">Marcus R.</div>
+          <div class="testi-role">Freelance Video Editor · Fitness Niche</div>
+        </div>
+      </div>
+      <!-- Card 2 -->
+      <div class="testi-card fade-up">
+        <div class="testi-thumb">
+          <div class="testi-thumb-inner">
+            <div class="play-btn-ui">▶</div>
+          </div>
+        </div>
+        <div class="testi-body">
+          <div class="testi-stars">★★★★★</div>
+          <div class="result-badge">0 → First Client in 21 Days</div>
+          <p class="testi-quote">"I had the skills but zero clients. The personal brand strategy was everything. Within 21 days of posting consistently, <strong>a brand DM'd me asking for my rates</strong> — inbound, just like Jovan said."</p>
+          <div class="testi-name">Talia K.</div>
+          <div class="testi-role">Content Creator & Editor · Lifestyle</div>
+        </div>
+      </div>
+      <!-- Card 3 -->
+      <div class="testi-card fade-up">
+        <div class="testi-thumb">
+          <div class="testi-thumb-inner">
+            <div class="play-btn-ui">▶</div>
+          </div>
+        </div>
+        <div class="testi-body">
+          <div class="testi-stars">★★★★★</div>
+          <div class="result-badge">Quit 9–5 After 2 Months</div>
+          <p class="testi-quote">"I followed the 30-day plan exactly. By month two I had <strong>three retainer clients paying $900/month each</strong> and I quit my day job. This masterclass is the reason I'm a full-time editor today."</p>
+          <div class="testi-name">Alex S.</div>
+          <div class="testi-role">Full-Time Freelance Editor · YouTube/TikTok</div>
+        </div>
+      </div>
+      <!-- Card 4 -->
+      <div class="testi-card fade-up">
+        <div class="testi-thumb">
+          <div class="testi-thumb-inner">
+            <div class="play-btn-ui">▶</div>
+          </div>
+        </div>
+        <div class="testi-body">
+          <div class="testi-stars">★★★★★</div>
+          <div class="result-badge">$500 → $3,200/mo in 10 Weeks</div>
+          <p class="testi-quote">"I was undercharging massively. After learning the skill mastery + positioning framework, <strong>I repackaged my offer and went from $500 to $3,200/month</strong>. My only regret is not finding this sooner."</p>
+          <div class="testi-name">Jamie L.</div>
+          <div class="testi-role">Video Editor · Personal Brand & Podcasts</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SECTION 6: REGISTER ─── -->
+<section id="register">
+  <div class="section-inner" style="text-align:center;">
+    <p class="section-eyebrow">Secure Your Seat</p>
+    <h2 class="section-title">Join The Free<br/><span style="color:var(--accent)">Masterclass</span></h2>
+    <p class="section-sub" style="margin:0 auto 40px;">Enter your details below to lock in your spot. Seats are strictly limited and this page closes when full.</p>
+
+    <div class="form-card fade-up">
+      <h3>Reserve My Free Spot</h3>
+      <p class="form-sub">You'll receive instant confirmation + a reminder before we go live.</p>
+
+      <div class="form-group">
+        <label for="f-name">First Name</label>
+        <input type="text" id="f-name" name="first_name" placeholder="e.g. Marcus" autocomplete="given-name" />
+      </div>
+      <div class="form-group">
+        <label for="f-email">Email Address</label>
+        <input type="email" id="f-email" name="email" placeholder="you@example.com" autocomplete="email" />
+      </div>
+      <div class="form-group">
+        <label for="f-phone">Phone (Optional — for SMS reminders)</label>
+        <input type="tel" id="f-phone" name="phone" placeholder="+1 (555) 000-0000" autocomplete="tel" />
+      </div>
+
+      <a href="#register" class="btn btn-submit">CLAIM MY FREE SPOT →</a>
+
+      <p class="privacy-note">🔒 We respect your privacy. Your info is 100% secure and will never be shared or sold. Unsubscribe any time.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SECTION 7: FINAL CTA ─── -->
+<section id="final-cta">
+  <div class="section-inner">
+    <h2 class="final-headline">
+      Your Next<br/>
+      <span style="color:var(--accent)">High-Paying Client</span><br/>
+      Is One Masterclass Away
+    </h2>
+    <p class="final-sub">Stop watching other editors build the career you want. Jovan went from editor to coach at 17 by mastering this exact system — and now he's handing it to you for free. One seat. One chance. No replay.</p>
+    <a href="#register" class="btn btn-large">SECURE MY SEAT — IT'S FREE →</a>
+    <p class="scarcity" style="margin-top:20px;">⚠️ Only 47 seats. No replay. Register now or miss this cohort.</p>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="footer-tagline">Master Your Craft. Own Your Market.</div>
+  <p class="footer-copy">Jovan Kornic © <span id="footer-year"></span> · All Rights Reserved</p>
+  <p class="footer-disclaimer">Results shown are from real students but are not guaranteed. Individual results will vary based on effort, experience, and market conditions. This masterclass is for educational purposes only. Earnings and income representations made by Jovan Kornic are aspirational and not typical.</p>
+</footer>
+
+<script>
+  // ─── DATES ───
+  const now = new Date();
+  const eventTarget = new Date(now);
+  eventTarget.setDate(now.getDate() + 7);
+  eventTarget.setHours(20, 0, 0, 0); // 8PM local, treat as ET proxy
+
+  const fmt = new Intl.DateTimeFormat('en-US', { weekday:'long', month:'long', day:'numeric', year:'numeric' });
+  const dateStr = fmt.format(eventTarget);
+  document.querySelectorAll('#event-date-top, #event-date-hero').forEach(el => { if(el) el.textContent = dateStr; });
+  document.getElementById('footer-year').textContent = new Date().getFullYear();
+
+  // ─── COUNTDOWN ───
+  function updateCountdown() {
+    const diff = eventTarget - new Date();
+    if (diff <= 0) {
+      ['cd-days','cd-hours','cd-mins','cd-secs'].forEach(id => document.getElementById(id).textContent = '00');
+      return;
+    }
+    const d = Math.floor(diff / 86400000);
+    const h = Math.floor((diff % 86400000) / 3600000);
+    const m = Math.floor((diff % 3600000) / 60000);
+    const s = Math.floor((diff % 60000) / 1000);
+    const pad = n => String(n).padStart(2,'0');
+    document.getElementById('cd-days').textContent  = pad(d);
+    document.getElementById('cd-hours').textContent = pad(h);
+    document.getElementById('cd-mins').textContent  = pad(m);
+    document.getElementById('cd-secs').textContent  = pad(s);
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  // ─── SCROLL FADE-IN ───
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-up').forEach((el, i) => {
+    el.style.transitionDelay = (i % 4) * 0.1 + 's';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
